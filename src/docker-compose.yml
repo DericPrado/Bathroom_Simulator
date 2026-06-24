@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  postgres-cabines:
+    image: postgres:16-alpine
+    container_name: postgres_cabines
+    environment:
+      POSTGRES_DB: Cabins_DB
+      POSTGRES_USER: Bathrooms_Adm
+      POSTGRES_PASSWORD: cabins@3421
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_cabines_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_cabines_data:
