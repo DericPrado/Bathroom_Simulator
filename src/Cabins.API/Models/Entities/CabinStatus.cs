@@ -1,4 +1,4 @@
-﻿namespace Cabins.API.Models
+﻿namespace Cabins.API.Models.Entities
 {
     public enum CabinStatus
     {
