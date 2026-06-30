@@ -1,6 +1,4 @@
-﻿using Cabins.API.Data;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 
 namespace Cabins.API.Controllers
 {
@@ -8,19 +6,15 @@ namespace Cabins.API.Controllers
     [ApiController]
     public class CabinsController : ControllerBase
     {
-        private readonly CabinDbContext _cabinDbContext;
-
-        public CabinsController(CabinDbContext cabinDbContext)
-        {
-            _cabinDbContext = cabinDbContext;
-        }
-
         [HttpPost]
-        public IActionResult<CreatedCabin> CreateCabin([FromBody] RequestCreateCabin cabin)
+        public Task<IActionResult> CreateCabin([FromBody] int cabinNumber)
         {
             try
             {
-                var res = _cabinDbContext.Create(cabin);
+                if(cabinNumber == null || cabinNumber == 0)
+                {
+                    return BadRequest();
+                }
 
                 return Ok(res);
             }
