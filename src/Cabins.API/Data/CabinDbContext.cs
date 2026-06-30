@@ -1,4 +1,4 @@
-﻿using Cabins.API.Models;
+﻿using Cabins.API.Models.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace Cabins.API.Data
