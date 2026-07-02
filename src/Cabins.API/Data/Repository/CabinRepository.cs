@@ -13,9 +13,11 @@ namespace Cabins.API.Data.Repository
             _context = context;
         }
 
-        public async Task Add(Cabin cabin)
+        public async Task<bool> Add(Cabin cabin)
         {
             await _context.AddAsync(cabin);
+            return await _context.Cabins.AsNoTracking()
+                .AnyAsync(c => c.Number.Equals(cabin.Number));
         }
 
         public async Task<Cabin> GetCabinById(Guid id)
@@ -23,6 +25,11 @@ namespace Cabins.API.Data.Repository
             return await _context.Cabins
                 .AsNoTracking()
                 .FirstAsync(cabin => cabin.Id.Equals(id));
+        }
+
+        public async Task Commit()
+        {
+            await _context.SaveChangesAsync();
         }
     }
 }

@@ -5,6 +5,6 @@ namespace Cabins.API.Models.Interfaces
     public interface ICabinServices
     {
         public Task<Cabin> GetCabinById(Guid id);
-        public Task Add(int cabinNumber);
+        public Task<bool> Add(int cabinNumber);
     }
 }

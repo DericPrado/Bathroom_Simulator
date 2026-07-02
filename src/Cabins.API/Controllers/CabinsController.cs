@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Cabins.API.Models.Interfaces;
+using Microsoft.AspNetCore.Mvc;
 
 namespace Cabins.API.Controllers
 {
@@ -7,15 +8,17 @@ namespace Cabins.API.Controllers
     public class CabinsController : ControllerBase
     {
         [HttpPost]
-        public Task<IActionResult> CreateCabin([FromBody] int cabinNumber)
+        public async Task<IActionResult> CreateCabin([FromServices] ICabinServices cabinServices, [FromBody] int cabinNumber)
         {
             try
             {
-                if(cabinNumber == null || cabinNumber == 0)
+                if(cabinNumber == 0)
                 {
                     return BadRequest();
                 }
 
+                var res = await cabinServices.Add(cabinNumber);
+                
                 return Ok(res);
             }
             catch (Exception ex) 

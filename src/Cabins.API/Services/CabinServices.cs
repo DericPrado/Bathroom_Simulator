@@ -14,14 +14,20 @@ namespace Cabins.API.Services
 
         public async Task<Cabin> GetCabinById(Guid id)
         {
-            return await _repository.GetCabinById(id);
+            var res = await _repository.GetCabinById(id);
+            await _repository.Commit();
+
+            return res;
         }
 
-        public async Task Add(int cabinNumber)
+        public async Task<bool> Add(int cabinNumber)
         {
             var cabin = new Cabin(cabinNumber);
 
-            await _repository.Add(cabin);
+            var res = await _repository.Add(cabin);
+            await _repository.Commit();
+
+            return res;
         }
     }
 }
