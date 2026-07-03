@@ -16,7 +16,7 @@ namespace Cabins.API.Data.Repository
         public async Task<bool> Add(Cabin cabin)
         {
             await _context.AddAsync(cabin);
-            return await _context.Cabins.AsNoTracking()
+            return await _context.Cabins
                 .AnyAsync(c => c.Number.Equals(cabin.Number));
         }
 
