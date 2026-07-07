@@ -27,6 +27,37 @@ namespace Cabins.API.Data.Repository
                 .FirstAsync(cabin => cabin.Id.Equals(id));
         }
 
+        public async Task<List<Cabin>> GetAllCabinsFree()
+        {
+            return await _context.Cabins
+                .AsNoTracking()
+                .Where(cabin => cabin.Status.Equals(CabinStatus.Free)).ToListAsync();
+        }
+
+        public async Task UpdatePercentageToiletPaper(Guid id, int percentageToiletPaper)
+        {
+            var cabin = await GetCabinById(id);
+
+            cabin.PercentageToiletPaper = percentageToiletPaper;
+            _context.Cabins.Update(cabin);
+        }
+
+        public async Task UpdateCabinStatus(Guid id, int status)
+        {
+            var cabin = await GetCabinById(id);
+
+            cabin.Status = (CabinStatus)status;
+            _context.Cabins.Update(cabin);
+        }
+
+        public async Task DeleteCabinById(Guid id)
+        {
+            var cabin = await GetCabinById(id);
+
+            cabin.Status = CabinStatus.Inoperative;
+            _context.Cabins.Update(cabin);
+        }
+
         public async Task Commit()
         {
             await _context.SaveChangesAsync();
